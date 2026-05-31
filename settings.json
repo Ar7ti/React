@@ -1,0 +1,4 @@
+{
+    "luau-lsp.completion.imports.enabled": true,
+    "luau-lsp.require.mode": "relativeToFile"
+}
