@@ -7,9 +7,20 @@ local Shop = require(ReplicatedStorage.Shared.features.app.Shop.Shop)
 local leftBar = require(ReplicatedStorage.Shared.features.app.left.leftBar)
 
 local function RootUI()
+	local shopOpen, setShopOpen = React.useState(false)
+
 	return e(React.Fragment, nil, {
-		Left = e(leftBar, {}),
-		Shop = e(Shop, {}),
+		Left = e(leftBar, {
+			OnShopClick = function()
+				setShopOpen(not shopOpen)
+			end,
+		}),
+
+		Shop = shopOpen and e(Shop, {
+			Close = function()
+				setShopOpen(false)
+			end,
+		}) or nil,
 	})
 end
 

@@ -1,3 +1,4 @@
+local FeatureRestrictionManager = game:GetService("FeatureRestrictionManager")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local React = require(ReplicatedStorage.Packages.React)
 local IconsID = require(ReplicatedStorage.Shared.features.app.IconsID)
@@ -5,7 +6,7 @@ local e = React.createElement
 
 type ShopProps = {}
 
-local function Shop()
+local function Shop(props)
 	return e("Frame", {
 		Size = UDim2.fromScale(1, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
@@ -30,6 +31,11 @@ local function Shop()
 			BackgroundTransparency = 1,
 			ScaleType = Enum.ScaleType.Fit,
 			ZIndex = 1,
+			[React.Event.Activated] = function()
+				if props.Close then
+					props.Close()
+				end
+			end,
 		}),
 		XBack = e("ImageLabel", {
 			Image = IconsID.X,
