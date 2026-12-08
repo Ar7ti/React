@@ -8,3 +8,5 @@ Packages/
 ServerPackages/
 soursemap.json
 wally.lock
+sourcemap.json
+settings.json
